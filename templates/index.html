@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMatch | Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            width: 100%;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f2937;
+            text-decoration: none;
+        }
+
+        .brand-logo .dot {
+            color: #ff4b5c;
+        }
+
+        .nav-links a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #1f2937;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ff4b5c;
+        }
+
+        .nav-btn {
+            padding: 8px 20px;
+            border: none;
+            background: #ff4b5c;
+            color: white;
+            font-weight: 500;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #e03e50;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1603738109743-36b6e276fd04?auto=format&fit=crop&w=1740&q=80') no-repeat center center/cover;
+            filter: brightness(0.6);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: #f0f0f0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+
+        /* Search Strip */
+        .search-strip-container {
+            display: flex;
+            justify-content: center;
+            margin-top: -50px;
+        }
+
+        .search-strip {
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .horizontal-form {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.8);
+            border-radius: 8px;
+            padding: 8px 12px;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .input-wrapper i {
+            margin-right: 8px;
+            color: #ff4b5c;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select {
+            border: none;
+            outline: none;
+            flex: 1;
+            background: transparent;
+            font-size: 0.95rem;
+        }
+
+        .divider {
+            width: 1px;
+            background: rgba(0,0,0,0.1);
+            height: 40px;
+        }
+
+        .search-btn {
+            background: #ff4b5c;
+            border: none;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #e03e50;
+        }
+
+        .clear-icon {
+            background: transparent;
+            border: none;
+            color: #ff4b5c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .clear-icon:hover {
+            color: #e03e50;
+        }
+
+        /* Results Section */
+        .results-section {
+            padding: 60px 20px;
+        }
+
+        .results-section.hidden {
+            display: none;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: #1f2937;
+        }
+
+        .text-btn {
+            background: none;
+            border: none;
+            color: #ff4b5c;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .text-btn:hover {
+            text-decoration: underline;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: #fff;
+            padding: 30px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-brand .dot {
+            color: #ff4b5c;
+        }
+
+        .footer-links a {
+            margin-left: 15px;
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff4b5c;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: #bbb;
+        }
+
+        @media (max-width: 768px) {
+            .horizontal-form {
+                flex-direction: column;
+            }
+
+            .divider {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">AUTOMATCH<span class="dot">.</span></a>
+            <div class="nav-links">
+                <a href="#" class="active">Discover</a>
+                <a href="#">Inventory</a>
+                <a href="#">About</a>
+            </div>
+            <button class="nav-btn">Sign In</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <span class="hero-subtitle">Next Generation Car Finding</span>
+                <h1>DISCOVER YOUR<br>PERFECT DRIVE</h1>
+                <p>AI-powered recommendations tailored to your unique lifestyle and budget.</p>
+            </div>
+        </section>
+
+        <!-- Search Strip (Horizontal) -->
+        <section class="search-strip-container">
+            <div class="search-strip glass-panel">
+                <form id="searchForm" class="horizontal-form">
+                    <div class="form-group">
+                        <label for="budget">MAX BUDGET</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-tag"></i>
+                            <input type="number" id="budget" name="budget" placeholder="3,000,000" required>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="form-group">
+                        <label for="fuel">FUEL TYPE</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-gas-pump"></i>
+                            <select id="fuel" name="fuel" required>
+                                <option value="" disabled selected>Select Type</option>
+                                <option value="Petrol">Petrol</option>
+                                <option value="Diesel">Diesel</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="Electric">Electric</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="form-group">
+                        <label for="condition">CONDITION</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-car-side"></i>
+                            <select id="condition" name="condition" required>
+                                <option value="" disabled selected>Select Condition</option>
+                                <option value="New">New</option>
+                                <option value="Used">Used</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="form-group">
+                        <label for="purpose">PURPOSE</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-route"></i>
+                            <select id="purpose" name="purpose" required>
+                                <option value="" disabled selected>Select Purpose</option>
+                                <option value="Daily Commute">Daily Commute</option>
+                                <option value="Family">Family</option>
+                                <option value="Long Travel">Long Travel</option>
+                                <option value="Off-road">Off-road</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="button" id="clearBtn" class="clear-icon" title="Reset Search"><i class="fas fa-times"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="section-header">
+                <h2>RECOMMENDATIONS</h2>
+                <button id="resetBtn" class="text-btn">RESET FILTERS</button>
+            </div>
+            <div id="resultsGrid" class="results-grid">
+                <!-- Cards will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">AUTOMATCH<span class="dot">.</span></div>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="copyright">© 2024 AutoMatch Inc.</div>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+        
+            // Collect form data
+            const budget = document.getElementById('budget').value.replace(/,/g, '');
+            const fuel = document.getElementById('fuel').value;
+            const condition = document.getElementById('condition').value;
+            const purpose = document.getElementById('purpose').value;
+        
+            const payload = { budget, fuel, condition, purpose };
+        
+            try {
+                const response = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+        
+                const data = await response.json();
+        
+                const resultsSection = document.getElementById('resultsSection');
+                const resultsGrid = document.getElementById('resultsGrid');
+                resultsGrid.innerHTML = '';
+        
+                if (data.error) {
+                    resultsGrid.innerHTML = `<p style="color:red;">${data.error}</p>`;
+                } else if (data.count === 0) {
+                    resultsGrid.innerHTML = '<p>No cars match your criteria.</p>';
+                } else {
+                    data.results.forEach(car => {
+                        const card = document.createElement('div');
+                        card.classList.add('card');
+                        card.innerHTML = `
+                            <img src="${car.image}" alt="${car.make} ${car.model}">
+                            <h3>${car.make} ${car.model}</h3>
+                            <p>Price: ₹${car.price.toLocaleString()}</p>
+                            <p>Fuel: ${car.fuel_type}</p>
+                            <p>Condition: ${car.condition}</p>
+                            <p>Type: ${car.type}</p>
+                            <p>Match Score: ${car.match_score}</p>
+                        `;
+                        resultsGrid.appendChild(card);
+                    });
+                }
+        
+                resultsSection.classList.remove('hidden');
+        
+            } catch (err) {
+                console.error(err);
+                alert('Something went wrong. Check console.');
+            }
+        });
+        
+        // Clear and reset buttons
+        document.getElementById('clearBtn').addEventListener('click', function () {
+            document.getElementById('searchForm').reset();
+        });
+        
+        document.getElementById('resetBtn').addEventListener('click', function () {
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('searchForm').reset();
+        });
+        </script>
+        
+</body>
+
+</html>
